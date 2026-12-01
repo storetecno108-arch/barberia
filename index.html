@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbería Deluxe | Cortes Clásicos, Barba & Estilo</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (Elegancia Clásica) & Plus Jakarta Sans (Legibilidad Moderna) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome para iconos complementarios -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0D0D0D',
+            charcoal: '#161616',
+            graphite: '#222222',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F3D570',
+              dark: '#AA861B'
+            },
+            cream: '#F5F5F0',
+            barberRed: '#C8102E',
+            barberBlue: '#0033A0'
+          },
+          fontFamily: {
+            display: ['"Cinzel"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       ESTILOS PERSONALIZADOS & ANIMACIONES TEMÁTICAS DE BARBERÍA DELUXE
+       ========================================================================== */
+    body {
+      background-color: #0D0D0D;
+      color: #F5F5F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil tipo cuero/pizarra de barbería */
+    .barber-texture {
+      background-image: radial-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Efecto brillo metálico dorado en títulos */
+    .gold-shimmer {
+      background: linear-gradient(
+        110deg,
+        #AA861B 0%,
+        #D4AF37 25%,
+        #FFF3B0 50%,
+        #D4AF37 75%,
+        #AA861B 100%
+      );
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerGold 4.5s linear infinite;
+    }
+
+    @keyframes shimmerGold {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* ==========================================================================
+       POSTE DE BARBERO 3D GIRATORIO (BARBER POLE)
+       ========================================================================== */
+    .barber-pole-wrapper {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.35));
+    }
+
+    .barber-pole-cap {
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, #8A6A12, #F3D570, #8A6A12);
+      border-radius: 999px;
+      border: 1px solid #443305;
+    }
+
+    .barber-pole-ball {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFF3B0, #D4AF37, #7A5C0A);
+      margin-bottom: -2px;
+    }
+
+    .barber-pole-glass {
+      position: relative;
+      overflow: hidden;
+      border-left: 2px solid #D4AF37;
+      border-right: 2px solid #D4AF37;
+      background: #ffffff;
+      box-shadow:
+        inset 6px 0 8px rgba(0, 0, 0, 0.45),
+        inset -6px 0 8px rgba(0, 0, 0, 0.45),
+        inset 2px 0 4px rgba(255, 255, 255, 0.7);
+    }
+
+    .barber-pole-stripes {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 300%;
+      background: repeating-linear-gradient(
+        -35deg,
+        #C8102E 0px,
+        #C8102E 10px,
+        #FFFFFF 10px,
+        #FFFFFF 20px,
+        #0033A0 20px,
+        #0033A0 30px,
+        #FFFFFF 30px,
+        #FFFFFF 40px
+      );
+      animation: spinBarberPole 2.4s linear infinite;
+    }
+
+    @keyframes spinBarberPole {
+      0% {
+        transform: translateY(0);
+      }
+      100% {
+        transform: translateY(56.56px);
+      }
+    }
+
+    /* ==========================================================================
+       TIJERAS ANIMADAS (SNIPPING SCISSORS)
+       ========================================================================== */
+    .scissors-icon .blade-top {
+      transform-origin: 12px 12px;
+      transition: transform 0.25s ease;
+    }
+    .scissors-icon .blade-bottom {
+      transform-origin: 12px 12px;
+      transition: transform 0.25s ease;
+    }
+    .group:hover .scissors-icon .blade-top,
+    .snip-active .blade-top {
+      animation: snipTop 0.55s ease-in-out infinite alternate;
+    }
+    .group:hover .scissors-icon .blade-bottom,
+    .snip-active .blade-bottom {
+      animation: snipBottom 0.55s ease-in-out infinite alternate;
+    }
+
+    @keyframes snipTop {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(-18deg); }
+    }
+    @keyframes snipBottom {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(18deg); }
+    }
+
+    /* ==========================================================================
+       FILO DE NAVAJA (STRAIGHT RAZOR SWEEP) EN BOTONES
+       ========================================================================== */
+    .razor-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .razor-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.45),
+        transparent
+      );
+      transform: skewX(-25deg);
+      transition: left 0.65s ease;
+    }
+    .razor-btn:hover::after {
+      left: 140%;
+    }
+    .razor-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Tarjetas de servicio con borde dorado sutil y elevación */
+    .service-card {
+      background: linear-gradient(145deg, #181818, #111111);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      transition: all 0.35s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(212, 175, 55, 0.75);
+      transform: translateY(-6px);
+      box-shadow: 0 18px 35px -12px rgba(0, 0, 0, 0.85), 0 0 20px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0D0D0D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #332B12;
+      border-radius: 4px;
+      border: 1px solid #D4AF37;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="barber-texture min-h-screen flex flex-col selection:bg-gold selection:text-obsidian">
+
+  <!-- ========================================================================
+       NOTIFICACIÓN FLOTANTE (TOAST) - REEMPLAZO ELEGANTE DE ALERT()
+       ======================================================================== -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ========================================================================
+       BARRA DE NAVEGACIÓN PRINCIPAL & CAMBIADOR DE PANELES
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-gold/25 shadow-xl">
+    <!-- Franja decorativa superior estilo barbería -->
+    <div class="h-1 w-full bg-gradient-to-r from-barberRed via-white to-barberBlue opacity-85"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo + Poste Giratorio -->
+        <button onclick="switchView('cliente')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <!-- Poste de Barbero Mini -->
+          <div class="barber-pole-wrapper w-5">
+            <div class="barber-pole-ball"></div>
+            <div class="barber-pole-cap"></div>
+            <div class="barber-pole-glass w-4 h-9">
+              <div class="barber-pole-stripes"></div>
+            </div>
+            <div class="barber-pole-cap"></div>
+          </div>
+
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-xl sm:text-2xl font-extrabold tracking-wider gold-shimmer">
+                BARBERÍA DELUXE
+              </span>
+            </div>
+            <p class="text-[11px] uppercase tracking-[0.25em] text-gray-400">
+              Est. 2018 &bull; Alta Peluquería Masculina
+            </p>
+          </div>
+        </button>
+
+        <!-- Navegación Desktop (3 Modos: Inicio/Reservar, Panel Cliente, Panel Admin) -->
+        <nav class="hidden md:flex items-center gap-2 bg-charcoal p-1.5 rounded-xl border border-gold/20">
+          <button
+            id="nav-btn-cliente"
+            onclick="switchView('cliente')"
+            class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-gold text-obsidian shadow-md"
+          >
+            <i class="fa-solid fa-scissors"></i>
+            <span>Reservar Turno</span>
+          </button>
+
+          <button
+            id="nav-btn-mis-turnos"
+            onclick="switchView('mis-turnos')"
+            class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold text-gray-300 hover:text-gold transition-all flex items-center gap-2"
+          >
+            <i class="fa-regular fa-calendar-check"></i>
+            <span>Panel Cliente</span>
+            <span id="badge-client-count" class="hidden bg-gold/20 text-gold text-xs px-2 py-0.5 rounded-full border border-gold/40">0</span>
+          </button>
+
+          <button
+            id="nav-btn-admin"
+            onclick="switchView('admin')"
+            class="nav-tab px-4 py-2 rounded-lg text-sm font-semibold text-gray-300 hover:text-gold transition-all flex items-center gap-2"
+          >
+            <i class="fa-solid fa-crown"></i>
+            <span>Administrador</span>
+          </button>
+        </nav>
+
+        <!-- Estado de Conexión Backend + Botón Menú Móvil -->
+        <div class="flex items-center gap-3">
+          <div id="db-status-pill" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-charcoal border border-gold/20 text-xs text-gray-300">
+            <span id="db-status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="db-status-text">Conectando...</span>
+          </div>
+
+          <button
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2.5 rounded-xl bg-charcoal border border-gold/30 text-gold hover:bg-gold hover:text-obsidian transition"
+            aria-label="Abrir menú"
+          >
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-t border-gold/20 px-4 py-3 space-y-2">
+      <button onclick="switchView('cliente'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl bg-graphite/60 hover:bg-gold hover:text-obsidian font-semibold flex items-center gap-3 transition">
+        <i class="fa-solid fa-scissors text-gold"></i>
+        <span>Inicio &amp; Reservar Turno</span>
+      </button>
+      <button onclick="switchView('mis-turnos'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl bg-graphite/60 hover:bg-gold hover:text-obsidian font-semibold flex items-center gap-3 transition">
+        <i class="fa-regular fa-calendar-check text-gold"></i>
+        <span>Panel del Cliente (Mis Turnos)</span>
+      </button>
+      <button onclick="switchView('admin'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl bg-graphite/60 hover:bg-gold hover:text-obsidian font-semibold flex items-center gap-3 transition">
+        <i class="fa-solid fa-crown text-gold"></i>
+        <span>Panel Administrador</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL (VISTAS DINÁMICAS)
+       ======================================================================== -->
+  <main class="flex-grow">
+
+    <!-- ======================================================================
+         VISTA 1: LANDING & RESERVA DE TURNOS (PÚBLICO / CLIENTE)
+         ====================================================================== -->
+    <section id="view-cliente" class="view-section">
+
+      <!-- HERO SECTION -->
+      <div class="relative overflow-hidden border-b border-gold/20">
+        <!-- Imagen de fondo genérica de barbería -->
+        <!-- REEMPLAZAR IMAGEN AQUÍ: Imagen principal Hero de fondo -->
+        <div class="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1920&q=80"
+            onerror="this.src='https://placehold.co/1920x900/111111/D4AF37?text=Barberia+Deluxe+Hero'"
+            alt="Interior de Barbería Deluxe"
+            class="w-full h-full object-cover opacity-25 scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/65"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/70"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Columna Izquierda: Copy & CTAs -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/40 text-gold text-xs font-semibold tracking-widest uppercase">
+                <i class="fa-solid fa-star text-[10px]"></i>
+                <span>Tradición Clásica &bull; Precisión Moderna</span>
+              </div>
+
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight text-cream">
+                El Arte del Buen Corte en <span class="gold-shimmer block mt-1">Barbería Deluxe</span>
+              </h1>
+
+              <p class="text-gray-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                Rituales de toalla caliente, navaja tradicional, degradados impecables y asesoramiento personalizado. Reservá tu lugar en segundos sin esperas innecesarias.
+              </p>
+
+              <!-- Botones principales con tijeras animadas -->
+              <div class="flex flex-wrap items-center gap-4 pt-2">
+                <a
+                  href="#seccion-reserva"
+                  class="group razor-btn bg-gold text-obsidian font-bold px-7 py-4 rounded-xl inline-flex items-center gap-3 text-base shadow-lg"
+                >
+                  <!-- SVG Tijeras Animadas -->
+                  <svg class="scissors-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="6" r="3"></circle>
+                    <circle cx="6" cy="18" r="3"></circle>
+                    <line class="blade-top" x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                    <line class="blade-bottom" x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                    <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+                  </svg>
+                  <span>Reservar Mi Turno</span>
+                </a>
+
+                <button
+                  onclick="switchView('mis-turnos')"
+                  class="px-6 py-4 rounded-xl bg-charcoal/90 hover:bg-graphite text-cream font-semibold border border-gold/35 hover:border-gold transition inline-flex items-center gap-2.5"
+                >
+                  <i class="fa-regular fa-clock text-gold"></i>
+                  <span>Consultar Mis Turnos</span>
+                </button>
+              </div>
+
+              <!-- Indicadores rápidos -->
+              <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gold/20 max-w-lg">
+                <div>
+                  <p class="font-display text-2xl font-bold text-gold">+4.9 ★</p>
+                  <p class="text-xs text-gray-400">Calificación Clientes</p>
+                </div>
+                <div>
+                  <p class="font-display text-2xl font-bold text-cream">Mar - Sáb</p>
+                  <p class="text-xs text-gray-400">10:00 a 20:30 hs</p>
+                </div>
+                <div>
+                  <p class="font-display text-2xl font-bold text-gold">100%</p>
+                  <p class="text-xs text-gray-400">Atención Puntual</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Columna Derecha: Tarjeta Destacada con Poste de Barbero Grande -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="relative w-full max-w-md bg-charcoal/90 backdrop-blur-md border border-gold/35 rounded-2xl p-6 shadow-2xl">
+                <!-- Poste de Barbero Decorativo Grande -->
+                <div class="absolute -top-6 -right-4 sm:-right-6 z-20 bg-obsidian p-2.5 rounded-2xl border border-gold/40 shadow-xl">
+                  <div class="barber-pole-wrapper w-7">
+                    <div class="barber-pole-ball"></div>
+                    <div class="barber-pole-cap"></div>
+                    <div class="barber-pole-glass w-6 h-16">
+                      <div class="barber-pole-stripes"></div>
+                    </div>
+                    <div class="barber-pole-cap"></div>
+                  </div>
+                </div>
+
+                <!-- REEMPLAZAR IMAGEN AQUÍ: Foto destacada de corte/barbero en el Hero -->
+                <div class="overflow-hidden rounded-xl mb-5 border border-gold/20 aspect-[4/3]">
+                  <img
+                    src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=80"
+                    onerror="this.src='https://placehold.co/800x600/1A1A1A/D4AF37?text=Corte+y+Navaja+Deluxe'"
+                    alt="Barbero trabajando con precisión"
+                    class="w-full h-full object-cover hover:scale-105 transition duration-700"
+                  />
+                </div>
+
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-xs uppercase tracking-widest text-gold font-semibold">Experiencia Firma</span>
+                    <h3 class="font-display text-xl font-bold text-cream mt-0.5">Ritual Deluxe Completo</h3>
+                    <p class="text-xs text-gray-400 mt-1">Corte + Perfilado de Barba + Vaporizador Ozono + Bebida</p>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-xs text-gray-400 block">Desde</span>
+                    <span class="font-display text-xl font-bold text-gold">$18.000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           CATÁLOGO DE SERVICIOS & PRECIOS (DINÁMICO DESDE BASE DE DATOS)
+           ==================================================================== -->
+      <div id="seccion-servicios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Nuestros Servicios</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-2">Catálogo de Estilo &amp; Cuidado</h2>
+          <div class="w-24 h-1 bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mt-4"></div>
+          <p class="text-gray-400 text-sm mt-4">
+            Seleccioná cualquier servicio para iniciar tu reserva directamente con el especialista de tu preferencia.
+          </p>
+        </div>
+
+        <!-- Contenedor donde JS renderiza los servicios activos -->
+        <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Renderizado dinámico -->
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           SISTEMA INTERACTIVO DE RESERVA DE TURNOS
+           ==================================================================== -->
+      <div id="seccion-reserva" class="bg-charcoal/70 border-y border-gold/20 py-16">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Agenda Online 24/7</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-cream mt-2">Reservá Tu Sillón</h2>
+            <p class="text-gray-400 text-sm mt-2">
+              Los horarios ocupados se bloquean automáticamente en tiempo real para evitar demoras.
+            </p>
+          </div>
+
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="bg-obsidian border border-gold/30 rounded-2xl p-6 sm:p-10 shadow-2xl space-y-8">
+
+            <!-- PASO 1: Servicio y Barbero -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2">
+                  1. Elegí el Servicio *
+                </label>
+                <select
+                  id="book-service"
+                  required
+                  onchange="updateBookingSummary(); refreshAvailableSlots();"
+                  class="w-full bg-charcoal border border-gold/30 focus:border-gold rounded-xl px-4 py-3.5 text-cream outline-none transition"
+                >
+                  <!-- Opciones cargadas dinámicamente -->
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2">
+                  2. Elegí tu Barbero *
+                </label>
+                <div id="barbers-selector" class="grid grid-cols-3 gap-2.5">
+                  <!-- Tarjetas de barberos renderizadas por JS -->
+                </div>
+                <input type="hidden" id="book-barber" required />
+              </div>
+            </div>
+
+            <!-- PASO 2: Fecha y Horario Disponible -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-4 border-t border-gold/15">
+              <div class="md:col-span-5">
+                <label for="book-date" class="block text-xs font-bold uppercase tracking-wider text-gold mb-2">
+                  3. Seleccioná la Fecha *
+                </label>
+                <input
+                  type="date"
+                  id="book-date"
+                  required
+                  onchange="refreshAvailableSlots(); updateBookingSummary();"
+                  class="w-full bg-charcoal border border-gold/30 focus:border-gold rounded-xl px-4 py-3.5 text-cream outline-none transition [color-scheme:dark]"
+                />
+                <p class="text-xs text-gray-400 mt-2">
+                  <i class="fa-solid fa-circle-info text-gold mr-1"></i>
+                  Atendemos de Martes a Sábado.
+                </p>
+              </div>
+
+              <div class="md:col-span-7">
+                <label class="block text-xs font-bold uppercase tracking-wider text-gold mb-2">
+                  4. Horarios Disponibles *
+                </label>
+                <div id="time-slots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                  <!-- Slots de horarios generados dinámicamente -->
+                </div>
+                <input type="hidden" id="book-time" required />
+              </div>
+            </div>
+
+            <!-- PASO 3: Datos del Cliente -->
+            <div class="pt-4 border-t border-gold/15">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-gold mb-4">
+                5. Tus Datos de Contacto
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="book-name" class="block text-xs text-gray-300 mb-1.5">Nombre y Apellido *</label>
+                  <input
+                    type="text"
+                    id="book-name"
+                    required
+                    placeholder="Ej: Juan Pérez"
+                    class="w-full bg-charcoal border border-gold/25 focus:border-gold rounded-xl px-4 py-3 text-cream placeholder-gray-500 outline-none transition"
+                  />
+                </div>
+                <div>
+                  <label for="book-phone" class="block text-xs text-gray-300 mb-1.5">Teléfono / WhatsApp (para ver tus turnos) *</label>
+                  <input
+                    type="tel"
+                    id="book-phone"
+                    required
+                    placeholder="Ej: 1123456789"
+                    class="w-full bg-charcoal border border-gold/25 focus:border-gold rounded-xl px-4 py-3 text-cream placeholder-gray-500 outline-none transition"
+                  />
+                </div>
+              </div>
+              <div class="mt-4">
+                <label for="book-notes" class="block text-xs text-gray-300 mb-1.5">Notas o Preferencias (opcional)</label>
+                <input
+                  type="text"
+                  id="book-notes"
+                  placeholder="Ej: Degradé bajo con navaja, perfilado natural..."
+                  class="w-full bg-charcoal border border-gold/25 focus:border-gold rounded-xl px-4 py-3 text-cream placeholder-gray-500 outline-none transition"
+                />
+              </div>
+            </div>
+
+            <!-- Resumen y Botón Confirmar -->
+            <div class="bg-charcoal border border-gold/30 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs uppercase tracking-wider text-gray-400 block">Resumen de tu reserva</span>
+                <p id="booking-summary-text" class="text-sm sm:text-base font-semibold text-cream mt-0.5">
+                  Completá los pasos para ver el resumen
+                </p>
+              </div>
+              <button
+                type="submit"
+                id="btn-submit-booking"
+                class="group razor-btn w-full sm:w-auto bg-gold text-obsidian font-bold px-7 py-3.5 rounded-xl inline-flex items-center justify-center gap-2.5 shadow-lg"
+              >
+                <i class="fa-solid fa-check-double"></i>
+                <span>Confirmar Reserva</span>
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           EQUIPO DE BARBEROS (GALERÍA GENÉRICA REEMPLAZABLE)
+           ==================================================================== -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Maestros de la Navaja</span>
+          <h2 class="font-display text-3xl font-bold text-cream mt-2">Nuestro Equipo</h2>
+        </div>
+
+        <div id="team-showcase" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Renderizado dinámico con fotos genéricas y comentarios de reemplazo -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         VISTA 2: PANEL DEL CLIENTE ("MIS TURNOS")
+         ====================================================================== -->
+    <section id="view-mis-turnos" class="view-section hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-gold/25">
+        <div>
+          <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]">Área Exclusiva Clientes</span>
+          <h2 class="font-display text-3xl font-bold text-cream mt-1">Mis Turnos &amp; Historial</h2>
+          <p class="text-gray-400 text-sm mt-1">Ingresá tu teléfono para consultar, reprogramar o cancelar tus reservas.</p>
+        </div>
+        <button
+          onclick="switchView('cliente'); setTimeout(() => document.getElementById('seccion-reserva').scrollIntoView({behavior:'smooth'}), 100);"
+          class="razor-btn bg-gold text-obsidian font-bold px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2 self-start"
+        >
+          <i class="fa-solid fa-plus"></i>
+          <span>Nuevo Turno</span>
+        </button>
+      </div>
+
+      <!-- Buscador por Teléfono / Sesión -->
+      <div class="bg-charcoal border border-gold/25 rounded-2xl p-6 mt-8">
+        <form onsubmit="handleClientLookup(event)" class="flex flex-col sm:flex-row gap-3">
+          <div class="flex-grow">
+            <label for="client-lookup-phone" class="block text-xs text-gray-400 mb-1.5">Tu Número de Teléfono / WhatsApp registrado</label>
+            <input
+              type="tel"
+              id="client-lookup-phone"
+              placeholder="Ej: 1123456789"
+              class="w-full bg-obsidian border border-gold/30 focus:border-gold rounded-xl px-4 py-3 text-cream outline-none"
+            />
+          </div>
+          <div class="flex items-end gap-2">
+            <button
+              type="submit"
+              class="w-full sm:w-auto bg-gold hover:bg-gold-light text-obsidian font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2"
+            >
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Buscar Turnos</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Listado de Turnos del Cliente -->
+      <div id="client-appointments-list" class="mt-8 space-y-4">
+        <!-- Renderizado dinámico -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         VISTA 3: PANEL ADMINISTRADOR (GESTIÓN DE TURNOS Y NEGOCIO)
+         ====================================================================== -->
+    <section id="view-admin" class="view-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+      <!-- Pantalla de Acceso PIN Administrador -->
+      <div id="admin-lock-screen" class="max-w-md mx-auto bg-charcoal border border-gold/35 rounded-2xl p-8 text-center shadow-2xl my-8">
+        <div class="w-16 h-16 rounded-2xl bg-gold/15 border border-gold/40 text-gold flex items-center justify-center mx-auto mb-5 text-2xl">
+          <i class="fa-solid fa-crown"></i>
+        </div>
+        <h2 class="font-display text-2xl font-bold text-cream">Acceso Administrador</h2>
+        <p class="text-gray-400 text-sm mt-2">
+          Ingresá el PIN de gestión de <strong class="text-gold">Barbería Deluxe</strong> para administrar turnos, caja y servicios.
+        </p>
+
+        <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+          <input
+            type="password"
+            id="admin-pin-input"
+            maxlength="8"
+            placeholder="PIN de acceso"
+            required
+            class="w-full text-center tracking-[0.5em] text-xl font-bold bg-obsidian border border-gold/35 focus:border-gold rounded-xl px-4 py-3.5 text-gold outline-none"
+          />
+          <button
+            type="submit"
+            class="w-full razor-btn bg-gold text-obsidian font-bold py-3.5 rounded-xl transition"
+          >
+            Desbloquear Panel
+          </button>
+        </form>
+
+        <p class="text-xs text-gray-500 mt-4">
+          PIN de demostración: <span class="text-gold font-mono font-bold">1234</span>
+        </p>
+      </div>
+
+      <!-- Dashboard Completo Administrador (Visible al desbloquear) -->
+      <div id="admin-dashboard" class="hidden space-y-8">
+
+        <!-- Cabecera Admin -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-gold/25">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-gold/20 text-gold text-xs font-bold uppercase">Modo Dueño</span>
+              <span class="text-xs text-gray-400" id="admin-today-label"></span>
+            </div>
+            <h2 class="font-display text-3xl font-bold text-cream mt-1">Gestión de Barbería Deluxe</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              onclick="openManualBookingModal()"
+              class="razor-btn bg-gold text-obsidian font-bold px-5 py-2.5 rounded-xl text-sm inline-flex items-center gap-2"
+            >
+              <i class="fa-solid fa-plus"></i>
+              <span>Agendar Turno Manual</span>
+            </button>
+            <button
+              onclick="logoutAdmin()"
+              class="px-4 py-2.5 rounded-xl bg-charcoal border border-red-500/40 text-red-400 hover:bg-red-500/10 text-sm font-semibold transition"
+            >
+              <i class="fa-solid fa-lock mr-1.5"></i>Bloquear
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjetas KPI en Tiempo Real -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-charcoal border border-gold/25 rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-gray-400">Turnos Hoy</span>
+              <span class="w-9 h-9 rounded-xl bg-gold/15 text-gold flex items-center justify-center">
+                <i class="fa-solid fa-calendar-day"></i>
+              </span>
+            </div>
+            <p id="kpi-today-count" class="font-display text-3xl font-bold text-cream mt-3">0</p>
+            <p class="text-xs text-gray-400 mt-1">Agenda del día actual</p>
+          </div>
+
+          <div class="bg-charcoal border border-gold/25 rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-gray-400">Pendientes</span>
+              <span class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                <i class="fa-solid fa-hourglass-half"></i>
+              </span>
+            </div>
+            <p id="kpi-pending-count" class="font-display text-3xl font-bold text-amber-400 mt-3">0</p>
+            <p class="text-xs text-gray-400 mt-1">Requieren confirmación</p>
+          </div>
+
+          <div class="bg-charcoal border border-gold/25 rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-gray-400">Ingresos Estimados</span>
+              <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                <i class="fa-solid fa-sack-dollar"></i>
+              </span>
+            </div>
+            <p id="kpi-revenue" class="font-display text-3xl font-bold text-emerald-400 mt-3">$0</p>
+            <p class="text-xs text-gray-400 mt-1">Confirmados + Completados</p>
+          </div>
+
+          <div class="bg-charcoal border border-gold/25 rounded-2xl p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs uppercase tracking-wider text-gray-400">Total Reservas</span>
+              <span class="w-9 h-9 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
+                <i class="fa-solid fa-users"></i>
+              </span>
+            </div>
+            <p id="kpi-total-count" class="font-display text-3xl font-bold text-cream mt-3">0</p>
+            <p class="text-xs text-gray-400 mt-1">Historial completo</p>
+          </div>
+        </div>
+
+        <!-- Sub-pestañas del Administrador (Agenda de Turnos vs Servicios y Precios) -->
+        <div class="flex items-center gap-2 border-b border-gold/20 pb-3">
+          <button
+            id="admin-subtab-appointments"
+            onclick="switchAdminSubtab('appointments')"
+            class="px-4 py-2 rounded-xl text-sm font-bold bg-gold text-obsidian transition"
+          >
+            <i class="fa-solid fa-list-check mr-2"></i>Agenda de Turnos
+          </button>
+          <button
+            id="admin-subtab-services"
+            onclick="switchAdminSubtab('services')"
+            class="px-4 py-2 rounded-xl text-sm font-bold text-gray-300 hover:text-gold bg-charcoal transition"
+          >
+            <i class="fa-solid fa-tags mr-2"></i>Servicios &amp; Precios
+          </button>
+        </div>
+
+        <!-- PANEL ADMIN A: AGENDA Y FILTROS DE TURNOS -->
+        <div id="admin-panel-appointments" class="space-y-5">
+          <!-- Filtros -->
+          <div class="bg-charcoal border border-gold/20 rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] uppercase text-gray-400 mb-1">Filtrar por Fecha</label>
+              <input
+                type="date"
+                id="admin-filter-date"
+                onchange="renderAdminAppointments()"
+                class="w-full bg-obsidian border border-gold/25 rounded-xl px-3 py-2 text-sm text-cream outline-none [color-scheme:dark]"
+              />
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase text-gray-400 mb-1">Estado</label>
+              <select
+                id="admin-filter-status"
+                onchange="renderAdminAppointments()"
+                class="w-full bg-obsidian border border-gold/25 rounded-xl px-3 py-2 text-sm text-cream outline-none"
+              >
+                <option value="ALL">Todos los estados</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Confirmado">Confirmado</option>
+                <option value="Completado">Completado</option>
+                <option value="Cancelado">Cancelado</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase text-gray-400 mb-1">Barbero</label>
+              <select
+                id="admin-filter-barber"
+                onchange="renderAdminAppointments()"
+                class="w-full bg-obsidian border border-gold/25 rounded-xl px-3 py-2 text-sm text-cream outline-none"
+              >
+                <option value="ALL">Todos los barberos</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <button
+                onclick="resetAdminFilters()"
+                class="w-full bg-graphite hover:bg-gold hover:text-obsidian text-gray-200 text-sm font-semibold py-2 px-4 rounded-xl transition"
+              >
+                <i class="fa-solid fa-rotate-left mr-1.5"></i>Limpiar Filtros
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabla Responsiva de Turnos -->
+          <div class="bg-charcoal border border-gold/25 rounded-2xl overflow-hidden shadow-xl">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-obsidian border-b border-gold/25 text-xs uppercase tracking-wider text-gold">
+                    <th class="py-4 px-4">Fecha / Hora</th>
+                    <th class="py-4 px-4">Cliente</th>
+                    <th class="py-4 px-4">Servicio</th>
+                    <th class="py-4 px-4">Barbero</th>
+                    <th class="py-4 px-4">Valor</th>
+                    <th class="py-4 px-4">Estado</th>
+                    <th class="py-4 px-4 text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-appointments-tbody" class="divide-y divide-gold/10 text-sm">
+                  <!-- Filas generadas dinámicamente -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL ADMIN B: GESTIÓN DE SERVICIOS Y PRECIOS -->
+        <div id="admin-panel-services" class="hidden space-y-6">
+          <div class="bg-charcoal border border-gold/25 rounded-2xl p-6">
+            <h3 class="font-display text-xl font-bold text-cream mb-4">Agregar Nuevo Servicio</h3>
+            <form onsubmit="handleAddService(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <input
+                type="text"
+                id="new-srv-name"
+                required
+                placeholder="Nombre del servicio"
+                class="bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none"
+              />
+              <input
+                type="number"
+                id="new-srv-price"
+                required
+                min="0"
+                step="500"
+                placeholder="Precio ($ ARS)"
+                class="bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none"
+              />
+              <input
+                type="number"
+                id="new-srv-duration"
+                required
+                min="15"
+                step="15"
+                value="45"
+                placeholder="Duración (min)"
+                class="bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none"
+              />
+              <input
+                type="text"
+                id="new-srv-desc"
+                required
+                placeholder="Breve descripción"
+                class="bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none"
+              />
+              <button
+                type="submit"
+                class="bg-gold hover:bg-gold-light text-obsidian font-bold rounded-xl px-4 py-2.5 text-sm transition"
+              >
+                + Agregar Servicio
+              </button>
+            </form>
+          </div>
+
+          <div id="admin-services-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Tarjetas editables de servicios -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL: TURNO MANUAL (ADMINISTRADOR)
+       ======================================================================== -->
+  <div id="manual-booking-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-charcoal border border-gold/40 rounded-2xl max-w-lg w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-gold/20">
+        <h3 class="font-display text-xl font-bold text-gold">Registrar Turno Manual / Presencial</h3>
+        <button onclick="closeManualBookingModal()" class="text-gray-400 hover:text-white text-xl">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleManualBookingSubmit(event)" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs text-gray-300 mb-1">Nombre del Cliente *</label>
+          <input type="text" id="man-name" required placeholder="Ej: Carlos Gómez (Walk-in)" class="w-full bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Teléfono *</label>
+            <input type="tel" id="man-phone" required placeholder="1155667788" class="w-full bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Barbero *</label>
+            <select id="man-barber" required class="w-full bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none"></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-gray-300 mb-1">Servicio *</label>
+          <select id="man-service" required class="w-full bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none"></select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Fecha *</label>
+            <input type="date" id="man-date" required class="w-full bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none [color-scheme:dark]" />
+          </div>
+          <div>
+            <label class="block text-xs text-gray-300 mb-1">Horario *</label>
+            <select id="man-time" required class="w-full bg-obsidian border border-gold/25 rounded-xl px-3.5 py-2.5 text-sm text-cream outline-none"></select>
+          </div>
+        </div>
+        <div class="pt-3 flex justify-end gap-2">
+          <button type="button" onclick="closeManualBookingModal()" class="px-4 py-2.5 rounded-xl bg-graphite text-gray-300 text-sm font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold text-obsidian text-sm font-bold">Guardar Turno</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER CLÁSICO BARBERÍA DELUXE
+       ======================================================================== -->
+  <footer class="bg-obsidian border-t border-gold/25 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <div class="flex items-center gap-3">
+          <div class="barber-pole-wrapper w-5">
+            <div class="barber-pole-ball"></div>
+            <div class="barber-pole-cap"></div>
+            <div class="barber-pole-glass w-4 h-9">
+              <div class="barber-pole-stripes"></div>
+            </div>
+            <div class="barber-pole-cap"></div>
+          </div>
+          <div>
+            <h4 class="font-display text-lg font-bold text-gold">BARBERÍA DELUXE</h4>
+            <p class="text-xs text-gray-400">Donde cada detalle define tu estilo.</p>
+          </div>
+        </div>
+
+        <div class="text-sm text-gray-400 space-y-1 md:text-center">
+          <p><i class="fa-solid fa-location-dot text-gold mr-2"></i>Av. Principal 1450, Local 3</p>
+          <p><i class="fa-brands fa-whatsapp text-gold mr-2"></i>+54 9 11 4567-8900</p>
+        </div>
+
+        <div class="flex md:justify-end gap-3">
+          <a href="#seccion-reserva" class="w-10 h-10 rounded-xl bg-charcoal border border-gold/30 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="#seccion-reserva" class="w-10 h-10 rounded-xl bg-charcoal border border-gold/30 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition" aria-label="WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+          </a>
+          <a href="#seccion-reserva" class="w-10 h-10 rounded-xl bg-charcoal border border-gold/30 text-gold hover:bg-gold hover:text-obsidian flex items-center justify-center transition" aria-label="Ubicación">
+            <i class="fa-solid fa-map-pin"></i>
+          </a>
+        </div>
+      </div>
+      <div class="border-t border-gold/10 mt-8 pt-6 text-center text-xs text-gray-500">
+        &copy; 2026 Barbería Deluxe. Todos los derechos reservados. Sistema de Gestión de Turnos.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       LÓGICA DE APLICACIÓN & BACKEND PERSISTENTE (FIREBASE FIRESTORE)
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ========================================================================
+    // 1. CONFIGURACIÓN DE DATOS INICIALES (IMÁGENES GENÉRICAS REEMPLAZABLES)
+    // ========================================================================
+    const DEFAULT_BARBERS = [
+      {
+        id: 'martin',
+        name: 'Martín',
+        role: 'Master Barber & Navaja',
+        experience: '8 años de exp.',
+        // REEMPLAZAR IMAGEN AQUÍ: Foto del Barbero 1
+        image: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'lucas',
+        name: 'Lucas',
+        role: 'Especialista Fade & Freestyle',
+        experience: '6 años de exp.',
+        // REEMPLAZAR IMAGEN AQUÍ: Foto del Barbero 2
+        image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: 'mateo',
+        name: 'Mateo',
+        role: 'Barba Clásica & Colorimetría',
+        experience: '5 años de exp.',
+        // REEMPLAZAR IMAGEN AQUÍ: Foto del Barbero 3
+        image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    const DEFAULT_SERVICES = [
+      {
+        id: 'srv-corte-clasico',
+        name: 'Corte Clásico & Tijera',
+        price: 11000,
+        duration: 45,
+        description: 'Asesoramiento de imagen, lavado revitalizante, corte a tijera o máquina y peinado con pomada premium.',
+        active: true,
+        // REEMPLAZAR IMAGEN AQUÍ: Foto Servicio Corte Clásico
+        image: 'https://images.unsplash.com/photo-1593702288056-7927b442d0fa?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'srv-fade',
+        name: 'Fade / Degradé Deluxe',
+        price: 12500,
+        duration: 45,
+        description: 'Degradado de precisión (Low, Mid o High Fade) con terminación a shaver y navaja.',
+        active: true,
+        // REEMPLAZAR IMAGEN AQUÍ: Foto Servicio Fade
+        image: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'srv-barba',
+        name: 'Ritual de Barba & Toalla Caliente',
+        price: 9000,
+        duration: 30,
+        description: 'Perfilado a navaja tradicional, compresas de toalla caliente con eucalipto, aceite esencial y bálsamo.',
+        active: true,
+        // REEMPLAZAR IMAGEN AQUÍ: Foto Servicio Barba
+        image: 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'srv-combo',
+        name: 'Combo Deluxe (Corte + Barba)',
+        price: 18000,
+        duration: 60,
+        description: 'Nuestro servicio estrella: corte completo + ritual de barba con vapor de ozono y bebida de cortesía.',
+        active: true,
+        // REEMPLAZAR IMAGEN AQUÍ: Foto Servicio Combo Deluxe
+        image: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'srv-color',
+        name: 'Colorimetría / Platinado / Reflejos',
+        price: 28000,
+        duration: 90,
+        description: 'Decoloración cuidada con plex protector, matización personalizada y nutrición capilar.',
+        active: true,
+        // REEMPLAZAR IMAGEN AQUÍ: Foto Servicio Colorimetría
+        image: 'https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'srv-kids',
+        name: 'Corte Junior (Hasta 12 años)',
+        price: 9500,
+        duration: 30,
+        description: 'Corte moderno o clásico con paciencia y estilo para los más chicos.',
+        active: true,
+        // REEMPLAZAR IMAGEN AQUÍ: Foto Servicio Junior
+        image: 'https://images.unsplash.com/photo-1534297635766-a262cdcb8ee4?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    const TIME_SLOTS = [
+      '10:00', '10:45', '11:30', '12:15',
+      '14:00', '14:45', '15:30', '16:15',
+      '17:00', '17:45', '18:30', '19:15', '20:00'
+    ];
+
+    const ADMIN_PIN = '1234';
+
+    // ========================================================================
+    // 2. ESTADO GLOBAL DE LA APLICACIÓN
+    // ========================================================================
+    const state = {
+      db: null,
+      auth: null,
+      user: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'barberia-deluxe-default',
+      services: [...DEFAULT_SERVICES],
+      appointments: [],
+      selectedBarber: DEFAULT_BARBERS[0].name,
+      selectedTime: '',
+      clientPhoneFilter: '',
+      isAdminUnlocked: false,
+      isCloudConnected: false
+    };
+
+    // ========================================================================
+    // 3. INICIALIZACIÓN DE FIREBASE & LISTENERS EN TIEMPO REAL
+    // ========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBxqePL5WPrBJ2bHYhtF3B1l2U-yBO3vZE",
+      authDomain: "barberia-60a7f.firebaseapp.com",
+      projectId: "barberia-60a7f",
+      storageBucket: "barberia-60a7f.firebasestorage.app",
+      messagingSenderId: "298953776868",
+      appId: "1:298953776868:web:450ee38dabf009e222d6f1"
+    }; 
+async function initBackend() {
+      const statusDot = document.getElementById('db-status-dot');
+      const statusText = document.getElementById('db-status-text');
+
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          throw new Error('Configuración de Firebase no disponible en este entorno.');
+        }
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        state.auth = getAuth(app);
+        state.db = getFirestore(app);
+
+        // Regla 3: Autenticar ANTES de cualquier operación en Firestore
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(state.auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(state.auth);
+        }
+
+        state.user = state.auth.currentUser;
+        state.isCloudConnected = true;
+
+        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        statusText.textContent = 'Agenda En Línea';
+
+        setupRealtimeListeners();
+      } catch (err) {
+        console.warn('Ejecutando en modo sesión local:', err.message);
+        state.isCloudConnected = false;
+        statusDot.className = 'w-2 h-2 rounded-full bg-gold';
+        statusText.textContent = 'Modo Local Activo';
+        seedDemoAppointmentsIfEmpty();
+        renderAll();
+      }
+    }
+
+    function setupRealtimeListeners() {
+      if (!state.user || !state.db) return;
+
+      // Colección Pública de Turnos: /artifacts/{appId}/public/data/appointments
+      const appointmentsCol = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'appointments');
+      onSnapshot(
+        appointmentsCol,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          // Ordenar en memoria (Regla 2: sin orderBy compuesto en Firestore)
+          items.sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+          state.appointments = items;
+          renderAll();
+        },
+        (error) => {
+          console.error('Error escuchando turnos:', error);
+          showToast('Error sincronizando turnos con el servidor.', 'error');
+        }
+      );
+
+      // Colección Pública de Servicios: /artifacts/{appId}/public/data/services
+      const servicesCol = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'services');
+      onSnapshot(
+        servicesCol,
+        async (snapshot) => {
+          if (snapshot.empty) {
+            // Inicializar catálogo base en la nube la primera vez
+            for (const srv of DEFAULT_SERVICES) {
+              const ref = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'services', srv.id);
+              await setDoc(ref, srv);
+            }
+          } else {
+            const loaded = [];
+            snapshot.forEach((docSnap) => {
+              loaded.push({ id: docSnap.id, ...docSnap.data() });
+            });
+            loaded.sort((a, b) => a.price - b.price);
+            state.services = loaded;
+            renderAll();
+          }
+        },
+        (error) => {
+          console.error('Error escuchando servicios:', error);
+        }
+      );
+    }
+
+    function seedDemoAppointmentsIfEmpty() {
+      if (state.appointments.length > 0) return;
+      const today = getTodayISO();
+      state.appointments = [
+        {
+          id: 'demo-1',
+          clientName: 'Santiago Morales',
+          clientPhone: '1123456789',
+          serviceId: 'srv-combo',
+          serviceName: 'Combo Deluxe (Corte + Barba)',
+          price: 18000,
+          barber: 'Martín',
+          date: today,
+          time: '11:30',
+          notes: 'Fade medio con navaja',
+          status: 'Confirmado',
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'demo-2',
+          clientName: 'Facundo Benítez',
+          clientPhone: '1198765432',
+          serviceId: 'srv-fade',
+          serviceName: 'Fade / Degradé Deluxe',
+          price: 12500,
+          barber: 'Lucas',
+          date: today,
+          time: '16:15',
+          notes: '',
+          status: 'Pendiente',
+          createdAt: new Date().toISOString()
+        }
+      ];
+    }
+
+    // ========================================================================
+    // 4. UTILIDADES DE FECHA, FORMATO Y NOTIFICACIONES (TOAST)
+    // ========================================================================
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset();
+      const local = new Date(now.getTime() - offset * 60 * 1000);
+      return local.toISOString().split('T')[0];
+    }
+
+    function formatCurrency(amount) {
+      return '$' + Number(amount || 0).toLocaleString('es-AR');
+    }
+
+    function formatDateHuman(isoDate) {
+      if (!isoDate) return '';
+      const [y, m, d] = isoDate.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-charcoal border-gold text-cream',
+        error: 'bg-red-950/95 border-red-500 text-red-100',
+        info: 'bg-charcoal border-blue-400 text-blue-100'
+      };
+      const icons = {
+        success: '<i class="fa-solid fa-scissors text-gold"></i>',
+        error: '<i class="fa-solid fa-triangle-exclamation text-red-400"></i>',
+        info: '<i class="fa-solid fa-circle-info text-blue-400"></i>'
+      };
+
+      toast.className = `pointer-events-auto border-l-4 ${styles[type] || styles.success} px-4 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-medium transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `${icons[type] || icons.success}<span>${message}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // ========================================================================
+    // 5. NAVEGACIÓN ENTRE VISTAS
+    // ========================================================================
+    window.switchView = function (viewName) {
+      document.querySelectorAll('.view-section').forEach((sec) => sec.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Actualizar estilo activo de pestañas en desktop
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.classList.remove('bg-gold', 'text-obsidian', 'shadow-md');
+        btn.classList.add('text-gray-300');
+      });
+      const activeBtn = document.getElementById(`nav-btn-${viewName}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-gray-300');
+        activeBtn.classList.add('bg-gold', 'text-obsidian', 'shadow-md');
+      }
+
+      if (viewName === 'mis-turnos') {
+        renderClientAppointments();
+      } else if (viewName === 'admin') {
+        renderAdminDashboard();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.toggleMobileMenu = function () {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    };
+
+    // ========================================================================
+    // 6. RENDERIZADO DE CATÁLOGO, BARBEROS Y FORMULARIO DE RESERVA
+    // ========================================================================
+    function renderAll() {
+      renderServicesCatalog();
+      renderTeamShowcase();
+      populateBookingSelectors();
+      refreshAvailableSlots();
+      updateBookingSummary();
+      renderClientAppointments();
+      if (state.isAdminUnlocked) {
+        renderAdminDashboard();
+      }
+    }
+
+    function renderServicesCatalog() {
+      const grid = document.getElementById('services-grid');
+      const activeServices = state.services.filter((s) => s.active !== false);
+
+      grid.innerHTML = activeServices
+        .map(
+          (srv) => `
+          <article class="service-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <!-- REEMPLAZAR IMAGEN AQUÍ: Imagen del servicio "${srv.name}" -->
+              <div class="relative h-48 overflow-hidden bg-obsidian">
+                <img
+                  src="${srv.image || 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=80'}"
+                  onerror="this.src='https://placehold.co/700x450/1A1A1A/D4AF37?text=${encodeURIComponent(srv.name)}'"
+                  alt="${srv.name}"
+                  class="w-full h-full object-cover group-hover:scale-110 transition duration-500 opacity-90"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+                <span class="absolute top-3 right-3 bg-obsidian/90 border border-gold/40 text-gold text-xs font-bold px-3 py-1 rounded-full">
+                  <i class="fa-regular fa-clock mr-1"></i>${srv.duration} min
+                </span>
+              </div>
+
+              <div class="p-6">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-display text-lg font-bold text-cream group-hover:text-gold transition">${srv.name}</h3>
+                  <span class="font-display text-lg font-extrabold text-gold whitespace-nowrap">${formatCurrency(srv.price)}</span>
+                </div>
+                <p class="text-gray-400 text-sm mt-2 leading-relaxed">${srv.description}</p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6">
+              <button
+                type="button"
+                onclick="selectServiceAndScroll('${srv.id}')"
+                class="w-full py-2.5 px-4 rounded-xl bg-graphite hover:bg-gold text-cream hover:text-obsidian font-semibold text-sm border border-gold/30 transition flex items-center justify-center gap-2"
+              >
+                <i class="fa-solid fa-scissors"></i>
+                <span>Seleccionar Servicio</span>
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    window.selectServiceAndScroll = function (serviceId) {
+      const select = document.getElementById('book-service');
+      select.value = serviceId;
+      updateBookingSummary();
+      refreshAvailableSlots();
+      document.getElementById('seccion-reserva').scrollIntoView({ behavior: 'smooth' });
+      showToast('Servicio seleccionado. Elegí tu barbero, fecha y horario.', 'info');
+    };
+
+    function renderTeamShowcase() {
+      const container = document.getElementById('team-showcase');
+      container.innerHTML = DEFAULT_BARBERS.map(
+        (b) => `
+        <div class="bg-charcoal border border-gold/25 rounded-2xl overflow-hidden group hover:border-gold transition">
+          <!-- REEMPLAZAR IMAGEN AQUÍ: Foto del barbero ${b.name} -->
+          <div class="h-64 overflow-hidden relative">
+            <img
+              src="${b.image}"
+              onerror="this.src='https://placehold.co/600x600/181818/D4AF37?text=Barbero+${b.name}'"
+              alt="${b.name}"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold">${b.experience}</span>
+              <h3 class="font-display text-2xl font-bold text-cream">${b.name}</h3>
+            </div>
+          </div>
+          <div class="p-5 flex items-center justify-between">
+            <p class="text-sm text-gray-300">${b.role}</p>
+            <button
+              type="button"
+              onclick="selectBarberAndScroll('${b.name}')"
+              class="text-xs font-bold text-gold hover:underline"
+            >
+              Reservar con ${b.name} &rarr;
+            </button>
+          </div>
+        </div>
+      `
+      ).join('');
+    }
+
+    window.selectBarberAndScroll = function (barberName) {
+      selectBarber(barberName);
+      document.getElementById('seccion-reserva').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function populateBookingSelectors() {
+      const activeServices = state.services.filter((s) => s.active !== false);
+
+      // Select Servicio Cliente
+      const srvSelect = document.getElementById('book-service');
+      const currentSrvVal = srvSelect.value;
+      srvSelect.innerHTML = activeServices
+        .map((s) => `<option value="${s.id}">${s.name} — ${formatCurrency(s.price)} (${s.duration} min)</option>`)
+        .join('');
+      if (currentSrvVal && activeServices.some((s) => s.id === currentSrvVal)) {
+        srvSelect.value = currentSrvVal;
+      }
+
+      // Selector visual de Barberos
+      const barbersContainer = document.getElementById('barbers-selector');
+      barbersContainer.innerHTML = DEFAULT_BARBERS.map((b) => {
+        const isSelected = state.selectedBarber === b.name;
+        return `
+          <button
+            type="button"
+            onclick="selectBarber('${b.name}')"
+            class="p-2.5 rounded-xl border text-center transition flex flex-col items-center gap-1.5 ${
+              isSelected
+                ? 'bg-gold/20 border-gold text-gold shadow-md'
+                : 'bg-charcoal border-gold/20 text-gray-300 hover:border-gold/50'
+            }"
+          >
+            <img src="${b.image}" onerror="this.src='https://placehold.co/100x100/181818/D4AF37?text=${b.name[0]}'" alt="${b.name}" class="w-10 h-10 rounded-full object-cover border border-gold/40" />
+            <span class="text-xs font-bold">${b.name}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('book-barber').value = state.selectedBarber;
+
+      // Fecha mínima = hoy
+      const dateInput = document.getElementById('book-date');
+      const today = getTodayISO();
+      dateInput.min = today;
+      if (!dateInput.value) {
+        dateInput.value = today;
+      }
+    }
+
+    window.selectBarber = function (barberName) {
+      state.selectedBarber = barberName;
+      state.selectedTime = '';
+      document.getElementById('book-time').value = '';
+      populateBookingSelectors();
+      refreshAvailableSlots();
+      updateBookingSummary();
+    };
+
+    window.refreshAvailableSlots = function () {
+      const grid = document.getElementById('time-slots-grid');
+      const selectedDate = document.getElementById('book-date').value;
+      const selectedBarber = state.selectedBarber;
+
+      // Buscar turnos activos (no cancelados) para esa fecha y barbero
+      const bookedTimes = state.appointments
+        .filter(
+          (app) =>
+            app.date === selectedDate &&
+            app.barber === selectedBarber &&
+            app.status !== 'Cancelado'
+        )
+        .map((app) => app.time);
+
+      grid.innerHTML = TIME_SLOTS.map((slot) => {
+        const isTaken = bookedTimes.includes(slot);
+        const isSelected = state.selectedTime === slot && !isTaken;
+
+        if (isTaken) {
+          return `
+            <button
+              type="button"
+              disabled
+              title="Horario ya reservado"
+              class="py-2.5 px-2 rounded-xl bg-obsidian/60 border border-gray-800 text-gray-600 text-xs font-semibold line-through cursor-not-allowed"
+            >
+              ${slot}
+            </button>
+          `;
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="selectTimeSlot('${slot}')"
+            class="py-2.5 px-2 rounded-xl border text-xs font-bold transition ${
+              isSelected
+                ? 'bg-gold text-obsidian border-gold shadow-md scale-105'
+                : 'bg-charcoal border-gold/25 text-cream hover:border-gold hover:text-gold'
+            }"
+          >
+            ${slot}
+          </button>
+        `;
+      }).join('');
+    };
+
+    window.selectTimeSlot = function (slot) {
+      state.selectedTime = slot;
+      document.getElementById('book-time').value = slot;
+      refreshAvailableSlots();
+      updateBookingSummary();
+    };
+
+    window.updateBookingSummary = function () {
+      const srvId = document.getElementById('book-service').value;
+      const srv = state.services.find((s) => s.id === srvId);
+      const date = document.getElementById('book-date').value;
+      const time = state.selectedTime;
+      const barber = state.selectedBarber;
+
+      const summaryEl = document.getElementById('booking-summary-text');
+      if (!srv) {
+        summaryEl.textContent = 'Seleccioná un servicio para continuar.';
+        return;
+      }
+
+      const timeText = time ? `a las ${time} hs` : '(elegí un horario)';
+      summaryEl.innerHTML = `
+        <span class="text-gold">${srv.name}</span> con <strong>${barber}</strong> &bull;
+        ${formatDateHuman(date)} ${timeText} &bull;
+        <span class="text-gold font-bold">${formatCurrency(srv.price)}</span>
+      `;
+    };
+
+    // ========================================================================
+    // 7. GUARDAR RESERVA (CLIENTE)
+    // ========================================================================
+    window.handleBookingSubmit = async function (event) {
+      event.preventDefault();
+
+      const serviceId = document.getElementById('book-service').value;
+      const service = state.services.find((s) => s.id === serviceId);
+      const barber = state.selectedBarber;
+      const date = document.getElementById('book-date').value;
+      const time = state.selectedTime;
+      const clientName = document.getElementById('book-name').value.trim();
+      const clientPhone = document.getElementById('book-phone').value.replace(/\s+/g, '');
+      const notes = document.getElementById('book-notes').value.trim();
+
+      if (!time) {
+        showToast('Por favor seleccioná un horario disponible.', 'error');
+        return;
+      }
+
+      // Verificar doble reserva en memoria antes de guardar
+      const conflict = state.appointments.some(
+        (a) => a.date === date && a.barber === barber && a.time === time && a.status !== 'Cancelado'
+      );
+      if (conflict) {
+        showToast('Ese horario acaba de ser reservado. Elegí otro.', 'error');
+        refreshAvailableSlots();
+        return;
+      }
+
+      const newAppointment = {
+        clientName,
+        clientPhone,
+        serviceId: service.id,
+        serviceName: service.name,
+        price: Number(service.price),
+        barber,
+        date,
+        time,
+        notes,
+        status: 'Pendiente',
+        createdAt: new Date().toISOString()
+      };
+
+      const btn = document.getElementById('btn-submit-booking');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Guardando...</span>';
+
+      try {
+        if (state.isCloudConnected && state.db && state.user) {
+          const colRef = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'appointments');
+          await addDoc(colRef, newAppointment);
+        } else {
+          state.appointments.push({ id: 'local-' + Date.now(), ...newAppointment });
+          renderAll();
+        }
+
+        // Guardar teléfono del cliente en sesión de memoria para "Mis Turnos"
+        state.clientPhoneFilter = clientPhone;
+        document.getElementById('client-lookup-phone').value = clientPhone;
+
+        // Limpiar selección de hora y notas
+        state.selectedTime = '';
+        document.getElementById('book-time').value = '';
+        document.getElementById('book-notes').value = '';
+        refreshAvailableSlots();
+        updateBookingSummary();
+
+        showToast(`¡Turno reservado para el ${formatDateHuman(date)} a las ${time} hs!`, 'success');
+        setTimeout(() => switchView('mis-turnos'), 900);
+      } catch (err) {
+        console.error('Error al reservar:', err);
+        showToast('No se pudo guardar la reserva. Intentá nuevamente.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-check-double"></i><span>Confirmar Reserva</span>';
+      }
+    };
+
+    // ========================================================================
+    // 8. PANEL DEL CLIENTE ("MIS TURNOS")
+    // ========================================================================
+    window.handleClientLookup = function (event) {
+      event.preventDefault();
+      const phone = document.getElementById('client-lookup-phone').value.replace(/\s+/g, '');
+      state.clientPhoneFilter = phone;
+      renderClientAppointments();
+    };
+
+    function renderClientAppointments() {
+      const container = document.getElementById('client-appointments-list');
+      const badge = document.getElementById('badge-client-count');
+      const phone = state.clientPhoneFilter;
+
+      if (!phone) {
+        badge.classList.add('hidden');
+        container.innerHTML = `
+          <div class="bg-charcoal/60 border border-gold/20 rounded-2xl p-10 text-center">
+            <i class="fa-solid fa-mobile-screen-button text-3xl text-gold mb-3"></i>
+            <h3 class="font-display text-lg font-bold text-cream">Ingresá tu teléfono arriba</h3>
+            <p class="text-sm text-gray-400 mt-1">Podrás ver el estado de tus reservas activas y pasadas en Barbería Deluxe.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const myApps = state.appointments.filter((a) => a.clientPhone.includes(phone));
+      badge.textContent = myApps.length;
+      badge.classList.remove('hidden');
+
+      if (myApps.length === 0) {
+        container.innerHTML = `
+          <div class="bg-charcoal/60 border border-gold/20 rounded-2xl p-10 text-center">
+            <i class="fa-regular fa-calendar-xmark text-3xl text-gray-500 mb-3"></i>
+            <h3 class="font-display text-lg font-bold text-cream">No encontramos turnos con ese número</h3>
+            <p class="text-sm text-gray-400 mt-1">Verificá que el número sea el mismo con el que realizaste la reserva.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = myApps
+        .map((app) => {
+          const badgeStyle = getStatusBadgeClass(app.status);
+          const canCancel = app.status === 'Pendiente' || app.status === 'Confirmado';
+
+          return `
+            <div class="bg-charcoal border border-gold/25 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold border ${badgeStyle}">${app.status}</span>
+                  <span class="text-sm font-bold text-gold">
+                    <i class="fa-regular fa-calendar mr-1"></i>${formatDateHuman(app.date)} &bull; ${app.time} hs
+                  </span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-cream">${app.serviceName}</h3>
+                <p class="text-sm text-gray-300">
+                  Barbero: <strong class="text-gold">${app.barber}</strong> &bull;
+                  Valor: <strong>${formatCurrency(app.price)}</strong>
+                </p>
+                ${app.notes ? `<p class="text-xs text-gray-400 italic">"${app.notes}"</p>` : ''}
+              </div>
+
+              <div class="flex items-center gap-2 self-start sm:self-center">
+                ${
+                  canCancel
+                    ? `<button
+                        onclick="updateAppointmentStatus('${app.id}', 'Cancelado')"
+                        class="px-4 py-2 rounded-xl bg-red-950/60 hover:bg-red-600 text-red-200 hover:text-white border border-red-500/40 text-xs font-bold transition"
+                      >
+                        Cancelar Turno
+                      </button>`
+                    : `<span class="text-xs text-gray-500">Sin acciones disponibles</span>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'Confirmado':
+          return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/40';
+        case 'Completado':
+          return 'bg-blue-500/15 text-blue-300 border-blue-500/40';
+        case 'Cancelado':
+          return 'bg-red-500/15 text-red-300 border-red-500/40';
+        default:
+          return 'bg-amber-500/15 text-amber-300 border-amber-500/40';
+      }
+    }
+
+    // ========================================================================
+    // 9. PANEL ADMINISTRADOR (ACCESO, KPIS, TABLA Y SERVICIOS)
+    // ========================================================================
+    window.handleAdminLogin = function (event) {
+      event.preventDefault();
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin === ADMIN_PIN) {
+        state.isAdminUnlocked = true;
+        document.getElementById('admin-lock-screen').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        document.getElementById('admin-today-label').textContent = `Hoy: ${formatDateHuman(getTodayISO())}`;
+        populateAdminFilters();
+        renderAdminDashboard();
+        showToast('Bienvenido al Panel Administrador de Barbería Deluxe.', 'success');
+      } else {
+        showToast('PIN incorrecto. Probá con 1234.', 'error');
+      }
+    };
+
+    window.logoutAdmin = function () {
+      state.isAdminUnlocked = false;
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-dashboard').classList.add('hidden');
+      document.getElementById('admin-lock-screen').classList.remove('hidden');
+      showToast('Panel Administrador bloqueado.', 'info');
+    };
+
+    window.switchAdminSubtab = function (tab) {
+      const btnApp = document.getElementById('admin-subtab-appointments');
+      const btnSrv = document.getElementById('admin-subtab-services');
+      const panelApp = document.getElementById('admin-panel-appointments');
+      const panelSrv = document.getElementById('admin-panel-services');
+
+      if (tab === 'appointments') {
+        btnApp.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-gold text-obsidian transition';
+        btnSrv.className = 'px-4 py-2 rounded-xl text-sm font-bold text-gray-300 hover:text-gold bg-charcoal transition';
+        panelApp.classList.remove('hidden');
+        panelSrv.classList.add('hidden');
+      } else {
+        btnSrv.className = 'px-4 py-2 rounded-xl text-sm font-bold bg-gold text-obsidian transition';
+        btnApp.className = 'px-4 py-2 rounded-xl text-sm font-bold text-gray-300 hover:text-gold bg-charcoal transition';
+        panelSrv.classList.remove('hidden');
+        panelApp.classList.add('hidden');
+        renderAdminServicesManager();
+      }
+    };
+
+    function populateAdminFilters() {
+      const barberFilter = document.getElementById('admin-filter-barber');
+      barberFilter.innerHTML =
+        '<option value="ALL">Todos los barberos</option>' +
+        DEFAULT_BARBERS.map((b) => `<option value="${b.name}">${b.name}</option>`).join('');
+    }
+
+    window.resetAdminFilters = function () {
+      document.getElementById('admin-filter-date').value = '';
+      document.getElementById('admin-filter-status').value = 'ALL';
+      document.getElementById('admin-filter-barber').value = 'ALL';
+      renderAdminAppointments();
+    };
+
+    function renderAdminDashboard() {
+      const today = getTodayISO();
+      const todayApps = state.appointments.filter((a) => a.date === today && a.status !== 'Cancelado');
+      const pendingApps = state.appointments.filter((a) => a.status === 'Pendiente');
+      const revenue = state.appointments
+        .filter((a) => a.status === 'Confirmado' || a.status === 'Completado')
+        .reduce((acc, curr) => acc + Number(curr.price || 0), 0);
+
+      document.getElementById('kpi-today-count').textContent = todayApps.length;
+      document.getElementById('kpi-pending-count').textContent = pendingApps.length;
+      document.getElementById('kpi-revenue').textContent = formatCurrency(revenue);
+      document.getElementById('kpi-total-count').textContent = state.appointments.length;
+
+      renderAdminAppointments();
+      renderAdminServicesManager();
+    }
+
+    window.renderAdminAppointments = function () {
+      const tbody = document.getElementById('admin-appointments-tbody');
+      const filterDate = document.getElementById('admin-filter-date').value;
+      const filterStatus = document.getElementById('admin-filter-status').value;
+      const filterBarber = document.getElementById('admin-filter-barber').value;
+
+      let filtered = [...state.appointments];
+      if (filterDate) filtered = filtered.filter((a) => a.date === filterDate);
+      if (filterStatus !== 'ALL') filtered = filtered.filter((a) => a.status === filterStatus);
+      if (filterBarber !== 'ALL') filtered = filtered.filter((a) => a.barber === filterBarber);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-gray-400">
+              No hay turnos registrados con los filtros actuales.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((app) => {
+          const badgeStyle = getStatusBadgeClass(app.status);
+          return `
+            <tr class="hover:bg-obsidian/50 transition">
+              <td class="py-3.5 px-4 whitespace-nowrap">
+                <span class="font-bold text-cream block">${formatDateHuman(app.date)}</span>
+                <span class="text-xs text-gold font-semibold">${app.time} hs</span>
+              </td>
+              <td class="py-3.5 px-4">
+                <span class="font-semibold text-cream block">${app.clientName}</span>
+                <a href="https://wa.me/549${app.clientPhone}" target="_blank" class="text-xs text-emerald-400 hover:underline">
+                  <i class="fa-brands fa-whatsapp mr-1"></i>${app.clientPhone}
+                </a>
+                ${app.notes ? `<span class="block text-[11px] text-gray-400 italic mt-0.5">${app.notes}</span>` : ''}
+              </td>
+              <td class="py-3.5 px-4 text-gray-200">${app.serviceName}</td>
+              <td class="py-3.5 px-4 font-semibold text-gold">${app.barber}</td>
+              <td class="py-3.5 px-4 font-bold text-cream">${formatCurrency(app.price)}</td>
+              <td class="py-3.5 px-4">
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${badgeStyle}">${app.status}</span>
+              </td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  ${
+                    app.status === 'Pendiente'
+                      ? `<button onclick="updateAppointmentStatus('${app.id}', 'Confirmado')" title="Confirmar Turno" class="p-2 rounded-lg bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500 hover:text-white transition"><i class="fa-solid fa-check"></i></button>`
+                      : ''
+                  }
+                  ${
+                    app.status !== 'Completado' && app.status !== 'Cancelado'
+                      ? `<button onclick="updateAppointmentStatus('${app.id}', 'Completado')" title="Marcar Completado (Cobrado)" class="p-2 rounded-lg bg-blue-500/20 text-blue-300 hover:bg-blue-500 hover:text-white transition"><i class="fa-solid fa-flag-checkered"></i></button>`
+                      : ''
+                  }
+                  ${
+                    app.status !== 'Cancelado'
+                      ? `<button onclick="updateAppointmentStatus('${app.id}', 'Cancelado')" title="Cancelar Turno" class="p-2 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500 hover:text-black transition"><i class="fa-solid fa-ban"></i></button>`
+                      : ''
+                  }
+                  <button onclick="deleteAppointment('${app.id}')" title="Eliminar Registro" class="p-2 rounded-lg bg-red-500/20 text-red-300 hover:bg-red-600 hover:text-white transition">
+                    <i class="fa-solid fa-trash-can"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    };
+
+    window.updateAppointmentStatus = async function (appointmentId, newStatus) {
+      try {
+        if (state.isCloudConnected && state.db && state.user) {
+          const docRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'appointments', appointmentId);
+          await updateDoc(docRef, { status: newStatus });
+        } else {
+          const idx = state.appointments.findIndex((a) => a.id === appointmentId);
+          if (idx !== -1) state.appointments[idx].status = newStatus;
+          renderAll();
+        }
+        showToast(`Estado actualizado a: ${newStatus}`, 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Error al actualizar el estado del turno.', 'error');
+      }
+    };
+
+    window.deleteAppointment = async function (appointmentId) {
+      try {
+        if (state.isCloudConnected && state.db && state.user) {
+          const docRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'appointments', appointmentId);
+          await deleteDoc(docRef);
+        } else {
+          state.appointments = state.appointments.filter((a) => a.id !== appointmentId);
+          renderAll();
+        }
+        showToast('Turno eliminado del registro.', 'info');
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo eliminar el turno.', 'error');
+      }
+    };
+
+    // ========================================================================
+    // 10. MODAL DE TURNO MANUAL (ADMINISTRADOR)
+    // ========================================================================
+    window.openManualBookingModal = function () {
+      const modal = document.getElementById('manual-booking-modal');
+      document.getElementById('man-barber').innerHTML = DEFAULT_BARBERS.map(
+        (b) => `<option value="${b.name}">${b.name}</option>`
+      ).join('');
+      document.getElementById('man-service').innerHTML = state.services
+        .filter((s) => s.active !== false)
+        .map((s) => `<option value="${s.id}">${s.name} (${formatCurrency(s.price)})</option>`)
+        .join('');
+      document.getElementById('man-date').value = getTodayISO();
+      document.getElementById('man-time').innerHTML = TIME_SLOTS.map(
+        (t) => `<option value="${t}">${t} hs</option>`
+      ).join('');
+      modal.classList.remove('hidden');
+    };
+
+    window.closeManualBookingModal = function () {
+      document.getElementById('manual-booking-modal').classList.add('hidden');
+    };
+
+    window.handleManualBookingSubmit = async function (event) {
+      event.preventDefault();
+      const srvId = document.getElementById('man-service').value;
+      const srv = state.services.find((s) => s.id === srvId);
+
+      const manualApp = {
+        clientName: document.getElementById('man-name').value.trim(),
+        clientPhone: document.getElementById('man-phone').value.replace(/\s+/g, ''),
+        serviceId: srv.id,
+        serviceName: srv.name,
+        price: Number(srv.price),
+        barber: document.getElementById('man-barber').value,
+        date: document.getElementById('man-date').value,
+        time: document.getElementById('man-time').value,
+        notes: 'Agendado desde recepción',
+        status: 'Confirmado',
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        if (state.isCloudConnected && state.db && state.user) {
+          const colRef = collection(state.db, 'artifacts', state.appId, 'public', 'data', 'appointments');
+          await addDoc(colRef, manualApp);
+        } else {
+          state.appointments.push({ id: 'man-' + Date.now(), ...manualApp });
+          renderAll();
+        }
+        closeManualBookingModal();
+        showToast('Turno manual registrado y confirmado.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Error al crear turno manual.', 'error');
+      }
+    };
+
+    // ========================================================================
+    // 11. GESTIÓN DE SERVICIOS Y PRECIOS (ADMINISTRADOR)
+    // ========================================================================
+    function renderAdminServicesManager() {
+      const container = document.getElementById('admin-services-list');
+      if (!container) return;
+
+      container.innerHTML = state.services
+        .map(
+          (srv) => `
+          <div class="bg-charcoal border border-gold/25 rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h4 class="font-display text-lg font-bold text-cream">${srv.name}</h4>
+                <p class="text-xs text-gray-400 mt-1">${srv.description}</p>
+                <span class="inline-block text-xs text-gold mt-2">Duración: ${srv.duration} min</span>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${
+                srv.active !== false ? 'bg-emerald-500/15 text-emerald-300' : 'bg-gray-700 text-gray-400'
+              }">
+                ${srv.active !== false ? 'Visible' : 'Oculto'}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gold/15">
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-gray-400">Precio $:</span>
+                <input
+                  type="number"
+                  id="edit-price-${srv.id}"
+                  value="${srv.price}"
+                  step="500"
+                  class="w-28 bg-obsidian border border-gold/30 rounded-lg px-2.5 py-1.5 text-sm font-bold text-gold outline-none"
+                />
+                <button
+                  onclick="updateServicePrice('${srv.id}')"
+                  class="px-3 py-1.5 rounded-lg bg-gold text-obsidian text-xs font-bold hover:bg-gold-light transition"
+                >
+                  Guardar
+                </button>
+              </div>
+
+              <button
+                onclick="toggleServiceActive('${srv.id}', ${srv.active === false})"
+                class="px-3 py-1.5 rounded-lg bg-graphite hover:bg-obsidian text-xs font-semibold text-gray-300 border border-gold/20 transition"
+              >
+                ${srv.active !== false ? 'Ocultar del catálogo' : 'Mostrar en catálogo'}
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    window.handleAddService = async function (event) {
+      event.preventDefault();
+      const name = document.getElementById('new-srv-name').value.trim();
+      const price = Number(document.getElementById('new-srv-price').value);
+      const duration = Number(document.getElementById('new-srv-duration').value);
+      const description = document.getElementById('new-srv-desc').value.trim();
+
+      const newSrv = {
+        id: 'srv-' + Date.now(),
+        name,
+        price,
+        duration,
+        description,
+        active: true,
+        // REEMPLAZAR IMAGEN AQUÍ: Imagen por defecto para nuevos servicios creados
+        image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=700&q=80'
+      };
+
+      try {
+        if (state.isCloudConnected && state.db && state.user) {
+          const ref = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'services', newSrv.id);
+          await setDoc(ref, newSrv);
+        } else {
+          state.services.push(newSrv);
+          renderAll();
+        }
+        event.target.reset();
+        showToast('Nuevo servicio agregado al catálogo.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Error al agregar el servicio.', 'error');
+      }
+    };
+
+    window.updateServicePrice = async function (serviceId) {
+      const input = document.getElementById(`edit-price-${serviceId}`);
+      const newPrice = Number(input.value);
+      if (isNaN(newPrice) || newPrice < 0) return;
+
+      try {
+        if (state.isCloudConnected && state.db && state.user) {
+          const ref = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'services', serviceId);
+          await updateDoc(ref, { price: newPrice });
+        } else {
+          const srv = state.services.find((s) => s.id === serviceId);
+          if (srv) srv.price = newPrice;
+          renderAll();
+        }
+        showToast('Precio actualizado correctamente.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('No se pudo actualizar el precio.', 'error');
+      }
+    };
+ window.toggleServiceActive = async function (serviceId, nextActiveState) {
+      try {
+        if (state.isCloudConnected && state.db && state.user) {
+          const ref = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'services', serviceId);
+          await updateDoc(ref, { active: nextActiveState });
+        } else {
+          const srv = state.services.find((s) => s.id === serviceId);
+          if (srv) srv.active = nextActiveState;
+          renderAll();
+        }
+        showToast(nextActiveState ? 'Servicio activado en catálogo.' : 'Servicio ocultado.', 'info');
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // ========================================================================
+    // ARRANQUE INICIAL AL CARGAR LA PÁGINA
+    // ========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      initBackend();
+    });
+  </script>
+</body>
+</html>
